@@ -56,6 +56,7 @@ List them for the user and ask which to open as GitHub issues. When no user can 
 Open the PR only after step 5's findings are fixed and step 4 passes on the final commit.
 Do not open a PR, draft or ready, to hold work in progress.
 Push, open the PR, and link the related issue whenever one exists. Use a closing reference when the PR should close it.
+When the branch builds on another unmerged PR's branch, open the PR as a layer of that PR stack with the stack's own commands, not `gh pr create`.
 Link specs, plans, and other files only when they are committed and have a remote URL PR readers can access. Omit local paths, uncommitted files, and unpushed branches; summarize relevant details in the PR instead.
 Inspect workflow event triggers and path filters, required checks, and checks on the pushed PR head.
 Workflow files with only manual or release triggers do not imply PR checks will appear.
