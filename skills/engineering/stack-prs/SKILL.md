@@ -7,7 +7,7 @@ description: Use when creating or managing dependent pull requests, or working o
 
 Build dependent PRs as a GitHub **stack**: branches chained bottom to top, each with one PR based on the branch below it.
 Change the chain only with `gh stack` commands.
-Do not set PR bases by hand or use `gh pr merge` on a stack PR.
+Do not open a stack PR with `gh pr create` or a host's PR-creation tool, set PR bases by hand, or use `gh pr merge` on a stack PR.
 
 ## Preflight
 
@@ -41,7 +41,11 @@ Never run `gh stack modify`.
    ```
 
 3. To change a lower layer, check out its branch, commit there, then run `gh stack rebase --upstack` and `gh stack top`. Do not commit a lower layer's work on the top branch.
-4. When the user asks for PRs, run `gh stack submit --auto`. PRs open as drafts; `--open` opens them ready. Replace each generated title and body with text for that layer's diff, following the repo's PR template: `gh pr edit <n> --title "..." --body-file <file>`. Link the related issue in each applicable PR when one exists. Link files only when they are committed and have a remote URL PR readers can access. Omit local paths, uncommitted files, and unpushed branches; summarize relevant details in the PR instead.
+4. When the user asks for PRs and every layer is ready, run `gh stack submit --auto --open`.
+   When a layer is ready and a layer above it is not, run `gh stack link --open <stack-number> <branch>`, or `gh stack link --open <bottom-branch> ... <branch>` before the stack has a number on GitHub.
+   `link` pushes only the branches it names and opens a PR for each one that has none.
+   Without `--open`, both commands open new PRs as drafts.
+   Replace each generated title and body with text for that layer's diff, following the repo's PR template: `gh pr edit <n> --title "..." --body-file <file>`. Link the related issue in each applicable PR when one exists. Link files only when they are committed and have a remote URL PR readers can access. Omit local paths, uncommitted files, and unpushed branches; summarize relevant details in the PR instead.
 5. After a trunk change or a merge, run `gh stack sync`. Add `--prune` to delete merged local branches. `sync` does not create PRs, so run `submit` again after adding a layer. A non-interactive `sync` that finds diverged stacks exits 0 with `Sync aborted`: read `references/recovery.md`.
 6. A rebase conflict exits 3. After `rebase`, fix the files, `git add` them, and run `gh stack rebase --continue`. After `sync`, branches are already restored: run `gh stack rebase` to reproduce the conflict, then continue the same way.
 7. Merge only when the user asks. When no user can answer, stop after step 4.
@@ -52,6 +56,6 @@ Never run `gh stack modify`.
 
    The merge is all-or-nothing and requires every PR to be open and not a draft (`gh pr ready <n>`). Branch protection cannot be bypassed.
 
-Done when `gh stack view --json` shows every branch with `needsRebase: false` and, after submit, a `pr` in state `OPEN`.
+Done when `gh stack view --json` shows every branch with `needsRebase: false` and, after submit or link, a `pr` in state `OPEN`.
 
 Read `references/recovery.md` for divergence, reordering or removing layers, exit codes 6 and 8, and branches managed outside `gh stack`.
