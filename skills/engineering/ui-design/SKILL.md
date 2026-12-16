@@ -56,6 +56,11 @@ Colour:
 Components:
 - Mark the main action of each view with the only filled button.
   Give secondary actions one other style and use text links for the rest.
+- Set inline padding on the base style of every control that has a label: 16px by default, 12px in dense UI, and never under 8px.
+  Give a button with no resting fill or border the same padding as a filled one, because its hover, focus, and press styles show the box.
+  A `padding: 0` reset is not a project choice to preserve, and `min-width` does not replace padding, because a longer label fills it.
+  To line up an unfilled button's label with the text above it, keep the padding and offset the button with an equal negative margin.
+- Pad cards, banners, and other filled or bordered containers by 16px, and never under 8px.
 - Keep one radius scale, one card style, one link style, and one icon set at one stroke weight.
 - Make targets 44 by 44px by default.
   In dense pointer UI, a target may shrink to 24 by 24px, or below that when a 24px circle centred on it overlaps no other target or circle (WCAG 2.2 AA).
@@ -122,7 +127,9 @@ For a mockup:
 Render and inspect the result before presenting it, with the commands in [references/render-check.md](references/render-check.md).
 - Render at the user's reported viewport, 1280 and 390 wide, and 320 for overflow.
   Add widths at breakpoint boundaries where controls wrap or the layout changes.
-- Run the accessibility and overflow audit at 1280 and 390, and fix every violation it reports in the change.
+- Run the accessibility, overflow, and padding audit at 1280 and 390, and fix every violation it reports in the change.
+  Run it again with each menu, dialog, notice, and error state open, because it measures only what is rendered.
+- Screenshot unfilled controls with their boxes outlined, as the render check describes, and check the padding on all four sides.
 - Check vertical overflow against the requested scrolling behavior, and look for clipped controls, missing assets, and console errors.
 - Walk the page with Tab and confirm the focus ring shows on each control.
 - Inspect ordering, spacing, legibility, and the states under review in the screenshots, and read them against the design standard and the generated-UI patterns.
