@@ -33,7 +33,7 @@ function cramped(t, body, css = '') {
     ${css}</style><body>${body}
     <script>window.axe={run:async()=>({violations:[]})}</script>
     <script src="file://${audit}"></script>`);
-  const run = spawnSync(browser, ['--no-sandbox', '--window-size=800,900', '--virtual-time-budget=5000', '--dump-dom', `file://${page}`], { encoding: 'utf8' });
+  const run = spawnSync(browser, ['--no-sandbox', '--window-size=800,900', '--virtual-time-budget=5000', '--dump-dom', `file://${page}`], { encoding: 'utf8', maxBuffer: 2 ** 26 });
   const json = /<pre id="audit">(.*?)<\/pre>/s.exec(run.stdout);
   assert.ok(json, run.stderr);
   const result = JSON.parse(json[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
@@ -91,4 +91,31 @@ test('skips content that scrolls, is visually hidden, or is not rendered', optio
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .gone{display:none}
     .cut{width:160px;height:44px;padding:0 12px} .cut span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`),
   []);
+});
+
+test('measures content a wrapper or clipping box could hide from it', options, t => {
+  assert.deepEqual(cramped(t, `
+    <button class="contents"><span>Save changes</span></button>
+    <button class="clipped"><svg width="20" height="20"></svg> Photo library</button>
+    <button class="image"><img width="20" height="20" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></button>`, `
+    .contents span{display:contents} .clipped{display:flex;overflow:hidden;padding:0 16px} .clipped svg{margin-left:-16px}
+    .image{display:grid;place-items:center;width:24px;height:24px}`),
+  ['button.contents', 'button.clipped', 'button.image']);
+});
+
+test('ignores faded overlays, hidden fields, and gradient text', options, t => {
+  assert.deepEqual(cramped(t, `
+    <button class="copy">Copy<span class="tip">Copy to the clipboard</span></button>
+    <input class="sr"><button class="gradient"><span>Upgrade plan</span></button>`, `
+    button{display:inline-flex;align-items:center;height:44px;padding:0 16px;position:relative}
+    .tip{position:absolute;top:48px;left:0;opacity:0;white-space:nowrap}
+    .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+    .gradient span{display:block;color:transparent;background:linear-gradient(90deg,red,blue);background-clip:text}`),
+  []);
+});
+
+test('finishes on a box with many text nodes', options, t => {
+  assert.deepEqual(cramped(t, `<div class="log"></div>
+    <script>document.querySelector('.log').innerHTML = '<span>a </span>'.repeat(70000)</script>`,
+  '.log{background:#eee;padding:16px}'), []);
 });

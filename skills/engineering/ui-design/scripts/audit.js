@@ -42,6 +42,7 @@
     if (bordered) return true;
     // A square inline fill is a text highlight.
     if (s.display === 'inline' && !parseFloat(s.borderTopLeftRadius)) return false;
+    if (s.webkitBackgroundClip === 'text') return false;
     return s.backgroundImage !== 'none' || (!isClear(s.backgroundColor) && s.backgroundColor !== backdrop(el));
   };
   const innerRect = (el, withPadding) => {
@@ -55,35 +56,41 @@
     let x = [rect.left, rect.right];
     let y = [rect.top, rect.bottom];
     for (let el = node.parentElement; el && el !== document.body; el = el.parentElement) {
-      if (el.offsetWidth <= 1 || el.offsetHeight <= 1) return null;
       const s = getComputedStyle(el);
-      const inner = innerRect(el, true);
+      if (s.display === 'contents') continue;
+      if (el.offsetWidth <= 1 || el.offsetHeight <= 1) return null;
+      const isBox = isControl(el) || showsBox(el);
+      // Faded content inside a visible box is an overlay, such as a tooltip.
+      if (!isBox && s.opacity === '0') return null;
+      // Truncated text stops at the content edge. Other clipped content stops at the padding edge.
+      const inner = innerRect(el, s.textOverflow === 'ellipsis' || s.webkitLineClamp !== 'none');
       if (/auto|scroll/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) x = null;
       else if (x && /hidden|clip/.test(s.overflowX)) x = [Math.max(x[0], inner.left), Math.min(x[1], inner.right)];
       if (/auto|scroll/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 1) y = null;
       else if (y && /hidden|clip/.test(s.overflowY)) y = [Math.max(y[0], inner.top), Math.min(y[1], inner.bottom)];
-      if (isControl(el) || showsBox(el)) return { box: el, x, y };
+      if (isBox) return { box: el, x, y };
     }
     return null;
   };
+  const union = (a, b) => a && b ? [Math.min(a[0], b[0]), Math.max(a[1], b[1])] : a || b;
   const findCramped = () => {
     const boxes = new Map();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
       const isText = node.nodeType === Node.TEXT_NODE;
-      if (isText ? !node.data.trim() || node.parentElement.closest('svg, script, style') : !node.matches('svg')) continue;
+      if (isText ? !node.data.trim() || node.parentElement.closest('svg, script, style') : !node.matches('svg, img')) continue;
       const range = document.createRange();
       range.selectNode(node);
       const rect = (isText ? range : node).getBoundingClientRect();
-      // An svg above icon size is an illustration, which may touch the edge.
-      if (!rect.width || !rect.height || (!isText && rect.width > 32)) continue;
-      if (!(isText ? node.parentElement : node).checkVisibility({ visibilityProperty: true })) continue;
+      // An image above icon size is an illustration, thumbnail, or avatar, which may touch the edge.
+      if (!rect.width || !rect.height || (!isText && rect.width > (node.matches('img') ? 24 : 32))) continue;
+      if (getComputedStyle(isText ? node.parentElement : node).visibility !== 'visible') continue;
       const place = placeContent(node, rect);
       if (!place || (!isText && !isControl(place.box))) continue;
-      const seen = boxes.get(place.box) || { x: [], y: [], hasText: false };
-      if (place.x) seen.x.push(...place.x);
-      if (place.y) seen.y.push(...place.y);
+      const seen = boxes.get(place.box) || { x: null, y: null, hasText: false };
+      seen.x = union(seen.x, place.x);
+      seen.y = union(seen.y, place.y);
       seen.hasText ||= isText;
       boxes.set(place.box, seen);
     }
@@ -98,14 +105,14 @@
     for (const [el, { x, y, hasText }] of boxes) {
       const edge = innerRect(el, false);
       const inset = {};
-      if (x.length) Object.assign(inset, { left: Math.min(...x) - edge.left, right: edge.right - Math.max(...x) });
-      if (y.length) Object.assign(inset, { top: Math.min(...y) - edge.top, bottom: edge.bottom - Math.max(...y) });
+      if (x) Object.assign(inset, { left: x[0] - edge.left, right: edge.right - x[1] });
+      if (y) Object.assign(inset, { top: y[0] - edge.top, bottom: edge.bottom - y[1] });
       const isBadge = edge.bottom - edge.top <= 32;
       report(el, inset, isControl(el) ? { x: hasText ? 8 : 4, y: 4 } : isBadge ? { x: 4, y: 1 } : { x: 8, y: 8 });
     }
     // A field's value is not in the DOM as text, so read its padding.
     for (const el of document.querySelectorAll('input, textarea')) {
-      if (/^(hidden|checkbox|radio|range|color|file|image)$/.test(el.type) || !el.checkVisibility({ visibilityProperty: true }) || !showsBox(el)) continue;
+      if (/^(hidden|checkbox|radio|range|color|file|image)$/.test(el.type) || el.clientWidth <= 1 || !el.checkVisibility({ visibilityProperty: true }) || !showsBox(el)) continue;
       const s = getComputedStyle(el);
       report(el, { left: parseFloat(s.paddingLeft), right: parseFloat(s.paddingRight) }, { x: 8 });
     }
