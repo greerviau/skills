@@ -28,6 +28,7 @@ Read the whole spec, judge its scope, and pick one shape:
 - Parent plus sub-issues: a large or multi-part spec (cross-file, cross-repo, staged rollout). The parent or epic captures the whole and each child captures one work item.
 
 The signal is the spec's structure: the number of entries under "Work items", whether it spans repos, and whether the items have an ordering or dependencies a parent would coordinate.
+Account for every work item and follow-up in the spec. List any you propose not to file, with the reason.
 Propose the shape with your reasoning. Decide a small or large spec without asking. When the weight is on the boundary (for example, three to five items that could be flat siblings or a small epic), present the candidates and let the user choose.
 
 ## Creating the issues

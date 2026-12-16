@@ -20,6 +20,7 @@ When the user asked only for the recipe, stop after building and proving it, and
 
 Launch an instance of your own with the recipe's launch command, and wait for its ready signal.
 Never drive an instance the user is using.
+Before a test that controls the user's screen, opens their apps, or uses their speakers or microphone, say what it will do and wait for approval, unless the user already allowed it. When no user can answer, report the journey as not verified.
 When the recipe says two instances cannot run side by side and one is already running, stop and report it.
 Run the recipe's doctor check.
 When a recipe step fails because the app changed, fix the recipe, prove the fixed step, and include the fix in the same change.
