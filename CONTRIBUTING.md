@@ -12,7 +12,8 @@ Uninstall any skills.sh or plugin copies of these skills first, since the script
 Edits take effect through the links.
 After adding, renaming, or removing a skill, rerun the script and restart the harness.
 
-Test the linker with `node --test scripts/tests/link-skills.test.cjs`.
+Run the tests with `node --test scripts/tests/*.test.cjs`.
+The `ui-design` audit tests skip unless `BROWSER` names a `chrome-headless-shell` binary or the [render check](skills/engineering/ui-design/references/render-check.md#headless-browser) has installed one.
 List every skill with `bash scripts/list-skills.sh`.
 
 ## Adding a skill
