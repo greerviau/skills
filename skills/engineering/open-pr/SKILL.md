@@ -34,6 +34,7 @@ Write a pull request's title and body, then create it.
      ```
      - Match the viewport, theme, and data within a row.
        Write "New" or "Removed" when one side does not exist.
+     - Crop each screenshot to the changed element, and use the full page only when its layout changed.
      - Add a phone or theme row only when the change looks different there.
      - Show every change up to 8 rows.
        Beyond that, show the 8 most significant and list the rest in one line.
