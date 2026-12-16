@@ -96,6 +96,10 @@ Avoid these generated-UI patterns unless the project already uses them:
 - Centred text for everything.
 - Invented testimonials, customer logos, metrics, and people.
 
+Assume users know the product's domain.
+Leave out subheadings, helper text, and tips that restate a heading or explain what a label already says.
+Keep text that states a consequence, a limit, or a recovery step.
+
 Write button labels as a verb and an object ("Export report") and headings as the thing the section holds.
 Before writing headings, empty states, onboarding, or marketing text, read [references/ui-copy-tells.md](references/ui-copy-tells.md).
 
@@ -107,7 +111,8 @@ For a mockup:
 - The request determines whether the output is temporary or kept and whether version control or publication is wanted.
 - Use the requested location and format.
   Otherwise save it in the OS temporary directory.
-- Prefer standalone HTML, CSS, and JavaScript.
+- When the product does not render in a browser, such as a game or a native app, build the mockup with the product's renderer in a scratch copy of the project, and apply the checks below that fit it.
+  Otherwise prefer standalone HTML, CSS, and JavaScript.
   A single file is sufficient for one feature.
   For several screens, share assets and add a gallery or navigation when it helps review.
   Add a device switcher only when comparing viewport sizes helps the task.
@@ -152,3 +157,5 @@ Preserve approved choices across revisions.
 When subjective copy remains unresolved, offer a small set of distinct alternatives together.
 Refresh the displayed artifact after edits and identify which copy contains the revision.
 Continue from a mockup to application implementation when the user requests it.
+Before building, tell the user which approved parts the chosen approach cannot reproduce.
+Before reporting completion, compare screenshots of the build with the mockup.

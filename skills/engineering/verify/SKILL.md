@@ -8,6 +8,7 @@ description: Use when proving that a change works in the running app (web, deskt
 Prove a change works by driving the real app through the path a user takes, and capture evidence that survives teardown.
 The project's **recipe** is a project-local skill named `verify-<app>` that records how to launch the app, run its doctor check, drive it, capture evidence, and clean up, plus a feature map.
 Use the recipe when the repo has one, and build it on first use when it does not.
+Before a launch or test that controls the user's screen, opens their apps, or uses their speakers or microphone, say what it will do and wait for approval, unless the user already allowed it. When no user can answer, skip it and report the journey as not verified.
 
 ## 1. Find or build the recipe
 

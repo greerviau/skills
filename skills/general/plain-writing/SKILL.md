@@ -60,5 +60,8 @@ Before sending or saving prose:
    Restore connections that compression removed.
 5. Check that revisions preserve the original meaning and degree of certainty.
 
+When asked to proofread, check the whole document and report every issue at once.
+Separate errors from preferences, and say when no errors remain.
+
 Return the finished prose.
 Explain edits only when requested or when an unresolved issue requires the reader's decision.
