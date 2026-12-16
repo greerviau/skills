@@ -20,7 +20,9 @@ This skill reviews and does not apply changes.
 3. Mechanical checks. Delegate these checks in parallel with step 4 when delegation is available and permitted.
    When already running as a child reviewer, or when another child cannot start, run the checks yourself:
    - Lint: run the repo's linter. Any new violation fails.
-   - Tests: run the suite. Confirm the diff adds or updates tests that exercise the change.
+   - Tests: run the suite.
+     When CI runs it for this change and the machine is short on resources, run the affected tests and read CI's result for the rest.
+     Confirm the diff adds or updates tests that exercise the change.
    - Test-first: run `scripts/tests_fail_on_base.sh <base> '<test paths>' -- <test command>`.
      Each added test must fail an assertion on the base, and one that passes there is a finding.
      A test that only errors on the base, such as an import, collection, or missing-symbol error, is unproven by this check and rests on the mutation check.

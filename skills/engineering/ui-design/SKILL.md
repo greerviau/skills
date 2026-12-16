@@ -111,13 +111,13 @@ For a mockup:
 - The request determines whether the output is temporary or kept and whether version control or publication is wanted.
 - Use the requested location and format.
   Otherwise save it in the OS temporary directory.
-- Prefer standalone HTML, CSS, and JavaScript.
+- When the product does not render in a browser, such as a game or a native app, build the mockup with the product's renderer in a scratch copy of the project, and apply the checks below that fit it.
+  Otherwise prefer standalone HTML, CSS, and JavaScript.
   A single file is sufficient for one feature.
   For several screens, share assets and add a gallery or navigation when it helps review.
   Add a device switcher only when comparing viewport sizes helps the task.
 - Keep required assets with the deliverable and avoid dependencies on temporary servers or application source paths.
   Use the requested framework when the user chooses one, and package an openable result when requested.
-- When the product has its own renderer, such as a game engine, build the mockup with it in a scratch copy of the project.
 - Make the interactions under review usable with local state, and keep unrelated behavior as labeled placeholders.
 - Use synthetic fixtures and distinguish proposed behavior from observed behavior.
   Do not change a live account or database to prepare a mockup without authorization.

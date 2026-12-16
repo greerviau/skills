@@ -32,13 +32,17 @@ Write a pull request's title and body, then create it.
      | --- | --- | --- |
      | Settings, phone | ![Before](settings-before.png) | ![After](settings-after.png) |
      ```
-     - Match the viewport, theme, and data within a row. Write "New" or "Removed" when one side does not exist.
+     - Match the viewport, theme, and data within a row.
+       Write "New" or "Removed" when one side does not exist.
      - Add a phone or theme row only when the change looks different there.
-     - Show every change up to 8 rows. Beyond that, show the 8 most significant and list the rest in one line.
-     - When the full app cannot run, render the changed screen in a browser with fixture data. When no "before" screenshot exists, capture one from a temporary clone of the base branch.
-     - Omit screenshots only when rendering fails both ways, and give the error.
+     - Show every change up to 8 rows.
+       Beyond that, show the 8 most significant and list the rest in one line.
+     - When the full app cannot run, render the changed screen alone with fixture data, in a browser for web UI or in the product's own renderer.
+     - When no "before" screenshot exists, capture one from a temporary clone of the base branch.
+     - Omit screenshots only when neither the app nor the screen alone renders, and give the error.
      - Use fixture data with no personal information.
-     - Do not commit screenshots to the repo. Step 6 uploads them.
+     - Do not commit screenshots to the repo.
+       Step 6 uploads them.
    - Evidence, for any other change: include it when output or another concrete artifact helps show the change. Omit it when the change has no useful before-and-after evidence, such as a new skill or other text-only addition.
      When included, use this exact structure, including when a repo template exists:
      ```markdown
