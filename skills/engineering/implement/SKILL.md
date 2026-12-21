@@ -15,6 +15,7 @@ Identify every requested outcome, including the acceptance criteria in a linked 
 Splitting work across PRs does not narrow the original request.
 For a bug, reproduce it end to end the way a user hits it before changing code.
 For a change to what users see, screenshot each affected page or element that exists before editing.
+Before adding a function or dependency, search the repo for one that already does the job, and when one exists, call or extend it.
 When the approach is uncertain, answer the question with a throwaway experiment before building.
 Follow a provided plan or spec exactly.
 
@@ -23,6 +24,7 @@ Follow a provided plan or spec exactly.
 Work in the current checkout. Do not create, switch, or remove worktrees; the user or their tool manages them.
 When the checkout is on the default branch, create a `feat/` or `fix/` branch before editing.
 Otherwise keep the current branch, its changes, and its commits.
+Keep uncommitted changes you did not make out of your commits unless the request includes them, and never stash, reset, or check out over them.
 
 ## 3. Build test-first
 
@@ -75,7 +77,9 @@ Wait for checks that are required or expected for this PR, using the host's supp
 When a required check cannot trigger, report the configuration blocker instead of waiting for it to appear.
 When no checks are expected and none are pending or required, report that state and skip the wait.
 Once the PR is open, push only conflict resolutions, fixes for failing checks, and fixes for feedback from reviewers or the user, and batch each round of fixes into one push.
-On failure caused by the change, investigate, fix, and push until it passes.
+On failure caused by the change, investigate, fix, and push.
+After three failed fixes for the same check, stop patching and confirm the root cause with a reproduction before the next push.
+When the next fix also fails, stop and report the failure and what you ruled out.
 When the failure predates the change, stop and ask the user how to proceed. When no user can answer, report the failure and stop.
 Finish when the requested outcomes are covered, required validation passes, and the PR is open.
 Report any blocked outcome or validation without claiming completion.

@@ -14,6 +14,7 @@ This skill reviews and does not apply changes.
 1. Scope the diff: working tree, branch against base, or GitHub PR.
 2. Correctness. Read the changed code for bugs, missed cases, and broken callers.
    Follow the change past where a symbol search stops: the source of each library call it changes, at the pinned version and any local patch, and data that crosses a boundary, such as serialized fields, API responses, DB columns, wire formats, config keys, feature flags, and other languages reading the same bytes.
+   Trace each untrusted input the diff handles to where it is used, such as SQL, a shell command, a file path, HTML, or a URL fetch, and confirm that each new route or action checks authorization.
    When the change looks risky, name the fact that makes it safe.
    Prove each correctness finding and that fact with a run against the real code: a failing test, a repro script, or command output that shows the behavior. Report the command and its output with the finding, or mark the finding unproven.
    Write repro scripts and tests outside the reviewed tree, in the OS temporary directory or a scratch copy.
@@ -33,6 +34,11 @@ This skill reviews and does not apply changes.
      A test that still passes is a finding.
      An import, collection, setup, or unrelated failure leaves the test unproven, so report it as unproven.
      Remove the copy afterward (`git worktree remove --force "$wt"`).
+   - Secrets: when `gitleaks` is installed, scan a branch or PR with `gitleaks git --redact --log-opts='<base>..<head>' .`.
+     Scan a working tree from the repo root with all three of these:
+     `gitleaks git --staged --redact .` for staged changes, `gitleaks git --pre-commit --redact .` for unstaged changes, and `git ls-files -o --exclude-standard -z | xargs -0 -n1 gitleaks dir --redact` for untracked files.
+     When `gitleaks` is not installed, search the added lines for credentials.
+     A real credential is a don't-ship finding, and the report never prints its value.
    - Flakiness: grep added tests for unseeded `random`, real clocks (`now()`, `sleep`), order dependence, and un-stubbed network.
    - Repo rules: check the diff against the repo's `CODING-STANDARDS.md` and `GLOSSARY.md` when they exist. Grep added identifiers for abbreviations and for synonyms of glossary terms. List the comments the diff adds with `git diff <base>..HEAD | grep -E -C2 '^\+.*(#|//|/\*|--|<!--)'`, which over-collects on purpose, and settle each against the surrounding code. A comment that restates the code, carries an example, or references this repo's issue or PR number is a finding.
 4. Structure. Judge with these lenses and cite the one a finding breaks:

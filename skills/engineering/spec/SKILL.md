@@ -44,7 +44,7 @@ The spec is human-facing: it states what, why, what "done" means, what is out of
    - Scope: repos and subsystems affected, with cross-repo coordination.
    - Approach: the key decisions, and why this option over the alternative for each real fork. Record each rejected option with the reason it lost, and list real alternatives as follow-ups.
    - Work items: an ordered list, one line each, naming what it changes and the outcome that shows it is done. Size each so one PR lands it, and state dependencies. A one-file bug fix is one work item.
-   - Testing strategy: how the change is proven end to end.
+   - Testing strategy: how the change is proven end to end, naming the test or check that fails when each success criterion or constraint is violated.
    - Risks and open questions, including external claims with their citations.
 
    Keep it to one or two screens, longer only when the scope spans repos. State each fact once and cut what a reviewer cannot act on.
