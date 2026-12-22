@@ -13,9 +13,12 @@ Records that exist to capture a decision or history (ADRs, CHANGELOGs, release n
 - Rewrite an affected passage instead of appending a "changed from ..." note.
 - Do not add repo layouts to documentation.
 - In prose markdown, put one sentence per line with no hard-wrapping.
-- Prefer mermaid to ASCII diagrams. When the change alters a structure or flow that a diagram shows, update the diagram and render it.
-- A code comment carries a fact the code cannot state, in at most two lines and with no example. Do not reference this repo's issue or PR numbers in one.
-- A docstring has a one-line summary of what the thing does, then parameters, return, and raises in the language's standard format. Omit what the signature and types already state.
+- Prefer mermaid to ASCII diagrams.
+  When the change alters a structure or flow that a diagram shows, update the diagram and render it.
+- A code comment carries a fact the code cannot state, in at most two lines and with no example.
+  Do not reference this repo's issue or PR numbers in one.
+- A docstring has a one-line summary of what the thing does, then parameters, return, and raises in the language's standard format.
+  Omit what the signature and types already state.
 
 ## Procedure
 

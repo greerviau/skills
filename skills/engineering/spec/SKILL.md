@@ -50,7 +50,7 @@ The spec is human-facing: it states what, why, what "done" means, what is out of
    Keep it to one or two screens, longer only when the scope spans repos. State each fact once and cut what a reviewer cannot act on.
 
    Add a mermaid diagram where it replaces prose, such as an interaction between components, a state machine, a data model, or work items whose dependencies branch.
-   Draw the system after the change, mark what the change adds or alters with a stroke-based `classDef`, and render it before saving.
+   Draw the system after the change, mark what the change adds or alters with a stroke-based `classDef` or, where the diagram type has none, a label, and render it before saving.
 7. Save the spec to the OS temporary directory, in kebab-case with a date prefix such as `2026-07-07-fix-xic-shard-lookup.md`. Never write or commit it to a repo.
 8. Update the glossary. Write new or corrected terms to the existing `GLOSSARY.md`, and create `GLOSSARY.md` at the repo root when none exists. Under a no-documents-in-the-repo instruction, extend an existing glossary and put new terms in the spec's text instead.
    One entry per term: the term, its precise meaning, and where useful the code artifacts that embody it. Scope entries to the repo, in present tense, with no planning status. Add a term only when it names a domain concept people could misunderstand. A repo with distinct bounded contexts gives each its own `GLOSSARY.md` in the context's root directory, and the repo-root glossary maps them.
