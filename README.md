@@ -55,16 +55,14 @@ Skills write working documents (specs, plans, analyses, benchmark and prototype 
 They write documentation of the system as it is now (`GLOSSARY.md`, `CODING-STANDARDS.md`, `verify-<app>` recipes) into the repo.
 Tell the agent, or put a line in the repo's agent instructions (`AGENTS.md` or equivalent), not to write documents to the repo, and that documentation stays local instead.
 
+The skills leave general rules to your global agent instructions: writing style, what to do with defects outside the requested change, and which files a PR or issue may link.
+
 Coding rules live in `<repo>/CODING-STANDARDS.md` for one repo and in `~/CODING-STANDARDS.md` (referenced from your global agent instructions) for every repo. `retro` maintains both.
 
 ### General
 
 - [doc-review](skills/general/doc-review/SKILL.md) - renders Markdown, text, HTML, PDF, or DOCX in the browser for inline comments, then returns each comment with its source location and quoted text so the document can be revised.
 - [teach](skills/general/teach/SKILL.md) - teaches one topic over multiple sessions in chat, citing sources recorded in `RESOURCES.md`, quizzing for retrieval, and keeping a mission and learning records in the current directory.
-- [plain-writing](skills/general/plain-writing/SKILL.md) - applies plain-writing rules informed by Simplified Technical English to answers, documents, messages, and agent instructions across domains.
-  Its description requests invocation at session start, before the first response.
-  The harness and agent determine whether it loads.
-  It adapts STE principles without requiring full ASD-STE100 compliance.
 - [visualize](skills/general/visualize/SKILL.md) - builds the smallest diagram, plot, or interactive single-file HTML page that demonstrates a concept, then renders it and checks the render before showing it.
 - [lit-research](skills/general/lit-research/SKILL.md) - literature search, citation-graph snowballing, bibliography reference checks, and a literature-review workflow backed by OpenAlex, Semantic Scholar, PubMed, and Crossref, with every citation taken from API records.
 - [diagram](skills/general/diagram/SKILL.md) - picks the diagram type (the 14 UML types plus ER) and runs the draft, render, critique, refine loop, with PlantUML for the types mermaid cannot draw.
@@ -89,4 +87,4 @@ These skills draw on the following collections:
 - [taste-skill](https://github.com/Leonxlnx/taste-skill) by Leonxlnx.
   The `ui-design` design standard and UI copy tells are adapted from it under the MIT License, Copyright (c) 2026 Leonxlnx.
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
-  `benchmark`, `verify`, `why`, and parts of `retro`, `review`, `tdd`, `diagnose`, `cook`, and `plain-writing` are adapted from it under the MIT License, Copyright (c) 2026 Lauren Tan.
+  `benchmark`, `verify`, `why`, and parts of `retro`, `review`, `tdd`, `diagnose`, and `cook` are adapted from it under the MIT License, Copyright (c) 2026 Lauren Tan.
