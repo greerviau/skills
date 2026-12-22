@@ -35,14 +35,14 @@ Skills that create issues or apply proposed rule changes retain their workflow-s
 - [handoff](skills/engineering/handoff/SKILL.md) - compacts the current conversation into a handoff document for another agent.
 - [retro](skills/engineering/retro/SKILL.md) - reads a finished session's log and proposes, for each mistake, the strongest fix that works: a structural change, a type, a lint or CI rule, or a test that fails on the mistake, and a written rule in a `CODING-STANDARDS.md` or a skill only for judgment calls.
 - [implement](skills/engineering/implement/SKILL.md) - implements a prompt, issue, ticket, or spec in the current checkout, builds it test-first, reviews the diff, opens a PR, and finishes when CI passes or, in a repo with no CI, when the PR is open.
-- [tdd](skills/engineering/tdd/SKILL.md) - the test-first loop every behavior change runs: pick the seam, write the failing test, confirm it fails for the right reason, write the minimum code to pass, and refactor under green.
+- [tdd](skills/engineering/tdd/SKILL.md) - the test-first loop for behavior changes: pick the seam, write the failing test, confirm it fails for the right reason, write the minimum code to pass, and refactor under green.
 - [diagnose](skills/engineering/diagnose/SKILL.md) - reproduces a failure, narrows to the root cause with evidence, and reports the cause before any fix.
 - [why](skills/engineering/why/SKILL.md) - answers why code, a design, or a value is the way it is from the commits, PRs, reviews, and issues that shaped it, citing each source and marking inferences.
 - [benchmark](skills/engineering/benchmark/SKILL.md) - vets a performance number before it is reported or acted on: names what limits it, checks that each side was tuned, counts errors, repeats alternating runs, measures the end-to-end share, and confirms the timed work ran.
 - [prototype](skills/engineering/prototype/SKILL.md) - answers a design or feasibility question with a throwaway spike whose source is discarded.
 - [ui-design](skills/engineering/ui-design/SKILL.md) - builds, restyles, or mocks up UI to a design standard for layout, type, colour, components, motion, and states, then renders it at desktop and phone widths and runs an accessibility, overflow, and padding audit before showing it. A mockup is a standalone artifact that leaves application source unchanged.
 - [open-issue](skills/engineering/open-issue/SKILL.md) - checks for duplicates, honors the repo's issue template, writes a descriptive title and a short problem, reproduction, and acceptance-criteria body, and labels from `gh label list`.
-- [open-pr](skills/engineering/open-pr/SKILL.md) - writes the `feat(...)` or `fix(...)` title and an evergreen body, then opens the PR.
+- [open-pr](skills/engineering/open-pr/SKILL.md) - writes a conventional-commit title and an evergreen body, then opens the PR.
 - [stack-prs](skills/engineering/stack-prs/SKILL.md) - builds, submits, syncs, and merges GitHub stacked PRs with the `gh stack` extension, using the non-interactive form of each command.
 - [review](skills/engineering/review/SKILL.md) - reviews a diff, branch, or PR for correctness, security, tests, flakiness, repo coding standards, structure, and conformance to the originating spec or issue.
 - [verify](skills/engineering/verify/SKILL.md) - proves a change works by driving the running app the way a user does and keeping the evidence. On first use in a repo it writes a project-local `verify-<app>` skill with launch, doctor, drive, evidence, and cleanup steps and a feature map, and runs it once before relying on it.
@@ -55,16 +55,14 @@ Skills write working documents (specs, plans, analyses, benchmark and prototype 
 They write documentation of the system as it is now (`GLOSSARY.md`, `CODING-STANDARDS.md`, `verify-<app>` recipes) into the repo.
 Tell the agent, or put a line in the repo's agent instructions (`AGENTS.md` or equivalent), not to write documents to the repo, and that documentation stays local instead.
 
+The skills leave general rules to your global agent instructions: writing style, what to do with defects outside the requested change, and which files a PR or issue may link.
+
 Coding rules live in `<repo>/CODING-STANDARDS.md` for one repo and in `~/CODING-STANDARDS.md` (referenced from your global agent instructions) for every repo. `retro` maintains both.
 
 ### General
 
 - [doc-review](skills/general/doc-review/SKILL.md) - renders Markdown, text, HTML, PDF, or DOCX in the browser for inline comments, then returns each comment with its source location and quoted text so the document can be revised.
 - [teach](skills/general/teach/SKILL.md) - teaches one topic over multiple sessions in chat, citing sources recorded in `RESOURCES.md`, quizzing for retrieval, and keeping a mission and learning records in the current directory.
-- [plain-writing](skills/general/plain-writing/SKILL.md) - applies plain-writing rules informed by Simplified Technical English to answers, documents, messages, and agent instructions across domains.
-  Its description requests invocation at session start, before the first response.
-  The harness and agent determine whether it loads.
-  It adapts STE principles without requiring full ASD-STE100 compliance.
 - [visualize](skills/general/visualize/SKILL.md) - builds the smallest diagram, plot, or interactive single-file HTML page that demonstrates a concept, then renders it and checks the render before showing it.
 - [lit-research](skills/general/lit-research/SKILL.md) - literature search, citation-graph snowballing, bibliography reference checks, and a literature-review workflow backed by OpenAlex, Semantic Scholar, PubMed, and Crossref, with every citation taken from API records.
 - [diagram](skills/general/diagram/SKILL.md) - picks the diagram type (the 14 UML types plus ER) and runs the draft, render, critique, refine loop, with PlantUML for the types mermaid cannot draw.
@@ -89,4 +87,4 @@ These skills draw on the following collections:
 - [taste-skill](https://github.com/Leonxlnx/taste-skill) by Leonxlnx.
   The `ui-design` design standard and UI copy tells are adapted from it under the MIT License, Copyright (c) 2026 Leonxlnx.
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
-  `benchmark`, `verify`, `why`, and parts of `retro`, `review`, `tdd`, `diagnose`, `cook`, and `plain-writing` are adapted from it under the MIT License, Copyright (c) 2026 Lauren Tan.
+  `benchmark`, `verify`, `why`, and parts of `retro`, `review`, `tdd`, `diagnose`, and `cook` are adapted from it under the MIT License, Copyright (c) 2026 Lauren Tan.

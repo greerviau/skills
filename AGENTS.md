@@ -7,9 +7,10 @@ Write for a capable reader who acts on instruction and does not need convincing.
 ## Voice
 
 - Instruct, don't persuade. State what to do. Cut sentences that justify a rule to the model, such as "why it matters" clauses and "a fix built on a guess tends to..." reassurance. Keep rationale only when it changes how the reader applies the rule, for example when an edge case flips the decision.
-- Say it once. Do not restate in a "Boundaries" or "Principles" section what the intro or procedure already said. A skill states the rules it applies in its own body. No shared rules skill exists.
+- Say it once. Do not restate in a "Boundaries" or "Principles" section what the intro or procedure already said.
 - Match weight to the task. A simple single-shot skill is a few plain sentences with no headers (see `handoff`). A stateful multi-step workflow earns structure. Do not pad a small skill or force a complex one to be terse.
 - Keep reference detail. Command examples, flag docs, and API mechanics (as in `lit-research` and the `gh` calls in `spec-to-tickets`) are substance. Cut rationale prose, not substance.
+- Leave general rules to the user's global agent instructions: writing style, what to do with unrelated defects, and which files a PR or issue may link. State one in a skill only when the skill needs a different rule.
 - Each skill stands alone. A skill does its own job to completion and works without any sibling skill installed. Do not name another skill in a procedure. Write the action ("open a PR", "build test-first") and let the sibling's description trigger it.
 - Describe current behavior in present tense. Use semantic line breaks in prose markdown (one sentence per line).
 - Where a sentence reaches for an em dash, rewrite it with a comma, colon, period, or parentheses, whichever the sentence needs. A hyphen swapped in for the dash is not a rewrite.

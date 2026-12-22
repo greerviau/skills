@@ -42,7 +42,7 @@ One entry per term, short and precise.
 
 ## ui-design (skills/engineering/ui-design)
 
-- **design standard**: the layout, type, colour, component, motion, and state rules `ui-design` applies wherever the project's own design system sets nothing.
+- **design standard**: the layout, type, colour, component, and motion defaults `ui-design` applies wherever the project's own design system sets nothing.
 - **mockup**: a standalone, reviewable UI artifact built before implementation. Building it leaves application source, dependencies, and configuration unchanged.
 
 ## spec (skills/engineering/spec, skills/engineering/spec-to-tickets)
