@@ -49,7 +49,7 @@ Skills that create issues or apply proposed rule changes retain their workflow-s
 - [refactor](skills/engineering/refactor/SKILL.md) - improves code structure without changing behavior, guarded by a test suite that keeps its intent.
 - [architecture-survey](skills/engineering/architecture-survey/SKILL.md) - surveys a codebase's hot spots, or the area an upcoming change touches, for deepening candidates that put more behavior behind a smaller interface. It filters each with the deletion test, rates it Strong, Worth exploring, or Speculative, writes a report with before and after diagrams to the OS temporary directory, and stops for a pick without changing code.
 - [merge-conflict](skills/engineering/merge-conflict/SKILL.md) - resolves merge and rebase conflicts from both sides' intent, reruns the repository checks, and completes the operation.
-- [doc-audit](skills/engineering/doc-audit/SKILL.md) - audits the documentation a change touched, rewrites stale passages in present tense, and checks the prose for plain language.
+- [doc-audit](skills/engineering/doc-audit/SKILL.md) - audits the documentation a change touched and rewrites stale passages in present tense.
 
 Skills write working documents (specs, plans, analyses, benchmark and prototype results, mockups) to the OS temporary directory and never commit them.
 They write documentation of the system as it is now (`GLOSSARY.md`, `CODING-STANDARDS.md`, `verify-<app>` recipes) into the repo.
@@ -66,7 +66,6 @@ Coding rules live in `<repo>/CODING-STANDARDS.md` for one repo and in `~/CODING-
 - [visualize](skills/general/visualize/SKILL.md) - builds the smallest diagram, plot, or interactive single-file HTML page that demonstrates a concept, then renders it and checks the render before showing it.
 - [lit-research](skills/general/lit-research/SKILL.md) - literature search, citation-graph snowballing, bibliography reference checks, and a literature-review workflow backed by OpenAlex, Semantic Scholar, PubMed, and Crossref, with every citation taken from API records.
 - [diagram](skills/general/diagram/SKILL.md) - picks the diagram type (the 14 UML types plus ER) and runs the draft, render, critique, refine loop, with PlantUML for the types mermaid cannot draw.
-- [ask-jev](skills/general/ask-jev/SKILL.md) - sends structured questions about supplied state to Jev's decision API and reports its probabilities, labels, or scores.
 - [council](skills/general/council/SKILL.md) - does the requested work, then has judges from different providers score it out of 10 without seeing the threshold or earlier scores, merges their findings, and revises until every judge reaches the threshold or the round limit ends the loop. It runs only when the user asks for the council.
 - [cook](skills/general/cook/SKILL.md) - takes a task the user will not watch to its end, whether code, research, writing, or operations. It asks every open question in one interview at the start, then works unattended, proves the deliverable meets each acceptance criterion, and reports once. A code change ends in a PR, and cook waits for CI and review bots. It never merges a PR, and it deploys, publishes, or sends only when the user explicitly allows it.
 

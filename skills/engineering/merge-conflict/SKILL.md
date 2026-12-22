@@ -3,81 +3,22 @@ name: merge-conflict
 description: Use when resolving Git merge or rebase conflicts, including conflicts encountered during other work.
 ---
 
-Resolve an active Git merge or rebase by keeping the intent of both sides where they are compatible and choosing the behavior the integration target requires where they are not.
-Do not pick a side because its markers appear first, and do not declare success until the repository checks pass on the resolved tree.
+# merge-conflict
 
-## Procedure
+Resolve a Git merge or rebase by the intent of each side: keep both where they are compatible, and where they are not, choose the behavior the target branch and the repo's policy require.
 
-1. Capture the integration state. Run `git status`, `git branch --show-current`, and `git log --oneline --decorate -10`.
-   Identify whether Git is in a merge, rebase, or another sequenced operation, the target branch, the current commit, and every unmerged path.
-   If no operation is active, identify the target branch and choose the method from repository policy: rebase a private branch whose history may be rewritten, and merge a shared or reviewed branch whose published history must stay stable.
-   Do not switch between merge and rebase after conflicts appear.
+1. Identify the operation in progress, the target branch, and every unmerged path.
+   When no operation is active, follow the repo's policy, or rebase a private branch and merge a shared or reviewed one.
+   Do not switch methods after conflicts appear.
+2. For each conflict, find why each side changed: the versions against the merge base (`git diff :1:<path> :2:<path>` and `git diff :1:<path> :3:<path>`, for the stages `git ls-files -u` lists), the commits (`git log --left-right --merge -- <path>`), and their PRs and issues.
+   In a rebase, `ours` is the target branch plus the commits already replayed, and `theirs` is the commit being replayed.
+3. Resolve by behavior. Do not add new behavior to make a hunk compile, and take a whole file from one side only when all of it belongs to that side.
+   When both behaviors satisfy the policy and the choice changes a public interface, migration, data format, or security boundary, ask the user. When no user can answer, stop before that hunk and report the decision.
+4. Read each resolved file in full, regenerate generated files and lockfiles, and stage the resolved paths.
+   Confirm that `git diff --cached` shows no unrelated change and `git diff --cached --check` reports no markers.
+5. Run the linter, the typechecker, and the tests the resolution affects, even when the conflict looks documentation-only.
+   Fix only failures the resolution caused.
+6. Continue the operation, repeating steps 2 to 5 at each conflict, and rerun the checks on the final tree when later commits replayed after them.
+   Never use `--skip` or `--abort` to get past a conflict you do not understand.
 
-2. Read the integration contract: the contribution guide, branch policy, PR description, linked issue, and relevant CI configuration.
-   Record constraints such as required generated files, supported versions, public API compatibility, migration order, and required checks.
-   If the repository defines no policy, keep the existing operation and treat the integration target's current behavior as the contract.
-
-3. Trace both intents for each conflict. Start with the conflicted file and its surrounding code, then use the merge base and commit history to see why each side changed:
-
-   ```bash
-   git diff --name-only --diff-filter=U
-   git merge-base HEAD <target-branch>
-   git log --oneline --left-right --merge -- <path>
-   git show <commit> -- <path>
-   git diff :1:<path> :2:<path>
-   git diff :1:<path> :3:<path>
-   ```
-
-   For a rebase, inspect the commit being replayed and the target branch separately. Git's `ours` and `theirs` labels may not match the branch names you expect.
-   When the repository uses GitHub and the links are available, read the originating PR and issue with `gh pr view` and `gh issue view`.
-   Conflict markers show overlapping text. They do not explain the desired behavior.
-
-4. Resolve each hunk semantically. State the behavior each side adds, removes, or changes before editing.
-   Keep both changes when they address independent behavior.
-   When they are incompatible, choose the behavior that satisfies the integration target and repository contract, and record the rejected behavior in the resolution notes or handoff.
-   When no user can answer, choose by the repository's documented policy and the integration target's current behavior. If both incompatible behaviors satisfy the contract and the choice changes a public interface, migration, data format, or security boundary, stop before editing that hunk and report the decision required.
-   Keep surrounding invariants intact: ordering, validation, error handling, generated output, and public interfaces.
-   Use `git checkout --ours` or `--theirs` on a whole file only when review of the primary sources shows the whole file belongs to that side.
-   Do not add new behavior to make a hunk compile.
-
-5. Check the resolved tree before staging:
-
-   ```bash
-   git diff --check
-   git grep -n -E '^(<{7}|={7}|>{7})( |$)' -- . ':!*.lock' || true
-   git diff -- <resolved-paths>
-   git status
-   ```
-
-   Read the complete resolved files, not only the former conflict hunks.
-   Stage each resolved path with `git add` and confirm `git diff --cached` has no conflict markers or unrelated changes.
-
-6. Run the repository's checks. Find the commands in `README` or `CONTRIBUTING` files, package scripts, task configuration, and CI workflows.
-   Run the formatter or linter, the type checker if present, focused checks for the resolved paths, and the full test suite.
-   Run them on the post-resolution tree even when the conflict looks documentation-only.
-   If a check fails, compare the failure with the pre-integration side and the target branch to see whether the resolution caused it. Fix only merge-induced failures in this operation.
-   Do not bury an unrelated failure in the conflict resolution.
-
-7. Complete the operation. For a merge, run `git commit` or `git merge --continue`, depending on the Git version and hooks.
-   For a rebase, run `git rebase --continue` and repeat steps 3 through 7 for each remaining commit and conflict.
-   Afterward, run `git status`, inspect the final graph, and rerun the full checks if the operation replayed commits after the last check.
-   Do not use `--skip` or `--abort` instead of understanding a conflict. If the chosen operation or target is wrong, stop and report that decision instead of discarding work.
-
-## Report
-
-```text
-Operation: <merge|rebase>
-Target: <branch or commit>
-Conflicts: <resolved paths>
-Sources reviewed: <commits, pull requests, issues, or repository policy>
-Resolution: <behavior preserved or trade-off chosen for each incompatible hunk>
-Checks: <commands and results>
-Completion: <completed operation and resulting commit, or remaining blocker>
-Confidence: <high|moderate|low>
-```
-
-## Scope
-
-- Resume the repository's normal validation and PR workflow after completion.
-- A test failure caused by the resolved code is a bug to diagnose, separate from this resolution.
-- Leave unrelated bugs and pre-existing check failures unfixed, list them for the user, and ask which to open as GitHub issues. When no user can answer, list them in the report.
+Report the resulting commit, the behavior you kept or dropped for each incompatible hunk, and the check results.
